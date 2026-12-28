@@ -6,11 +6,11 @@
             "android": "4.9.0",
             "ios": "4.9.0",
             "iosconfig": "4.7.0",
-            "unity": "4.8.3",
+            "unity": "4.9.0",
             "flutter": "4.9.0",
             "kmp": "4.9.0",
             "kmpios": "4.9.0",
-            "unreal": "4.8.3",
+            "unreal": "4.9.0",
             "reactnative": "4.9.0",
             "cordova": "4.9.0",
             "construct": "4.9.0.0",
@@ -21,7 +21,7 @@
             "ios": "15.0",
             "api": "24",
             "targetapi": "36",
-            "kotlin": "2.1.21",
+            "kotlin": "2.2.21",
             "compose": "1.10.3",
             "godot": "4.5"
         }
