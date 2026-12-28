@@ -89,6 +89,11 @@ dependencyResolutionManagement {
         url = uri("https://aa-sdk.s3-eu-west-1.amazonaws.com/android_repo/")
         content { includeGroup("tv.superawesome.sdk.publisher") }
     }
+    maven {
+        name = "DisplayIOAdsRepo"
+        url = uri("https://maven.display.io/")
+        content { includeGroup("com.brandio.ads") }
+    }
   }
 }
 ```
@@ -111,11 +116,6 @@ Read more about Closed beta ads partners on [Mediation Networks](android/mediate
         name = "PubmaticAdsRepo"
         url = uri("https://repo.pubmatic.com/artifactory/public-repos")
         content { includeGroup("com.pubmatic.sdk") }
-    }
-    maven {
-        name = "DisplayIOAdsRepo"
-        url = uri("https://maven.display.io/")
-        content { includeGroup("com.brandio.ads") }
     }
 ```
 

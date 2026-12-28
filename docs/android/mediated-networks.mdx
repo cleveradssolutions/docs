@@ -50,6 +50,7 @@ The adapters are sorted alphabetically in the list.
 - Read more about the adapter versions [here](https://github.com/cleveradssolutions/CAS-Android/blob/master/Adapters/README.md).
 - The Meta Audience Network requires [Additional implementations](additional-meta-audiencenetwork-steps).
 - The HyprMX is focused on the USA and Canada regions only. Your apps must be approved for monetization.
+- Do not combine Kidoz with Prado, use only one of the.
 </Info>
 
 ## Closed beta ad adapters
@@ -62,15 +63,19 @@ If you would like to monetize by one of these ad sources, please contact your ac
 ```kotlin
 cas {  
     adapters {  
-        bidmachine = true  
         displayIO = true  
+        bidmachine = true  
         pubmatic = true  
+        apptimism = true
+        bidmachine = true
+        panglecsj = true
     }  
 }
 ```
 
 <Info>
-Please note that you may need to add additional [maven repositories](android) for your project.
+- Please note that you may need to add additional [maven repositories](android) for your project.
+- The Pangle CSJ is forcues on Mainland China traffic only. Do not combine with Global Pangle, use only one of the
 </Info>
 
 ## Cross promotion adapter
