@@ -54,6 +54,11 @@ Ad content may take some time to load. To ensure the ad displays instantly when 
 You can use the `loaded` signal to be notified when the ad is ready for display.
 
 <Info>
+Without an internet connection, `failed_to_load` is emitted with the `NO_CONNECTION` error instead of `loaded`. 
+If ads are loaded automatically with `set_preloaded_buffer_size()`, `loaded` is emitted once the connection is restored.
+</Info>
+
+<Info>
 - Read more about `CASAdContentInfo` object in [Impression Level Data](godot/impression-level-data).  
 - Read more about [CASAdError](godot/ad-errors) object. 
 </Info>

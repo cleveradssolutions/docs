@@ -14,7 +14,7 @@
             "reactnative": "4.8.3",
             "cordova": "4.9.0",
             "construct": "4.8.3.0",
-            "godot": "4.8.3"
+            "godot": "4.9.0"
         },
         "min": {
             "xcode": "26.2",
