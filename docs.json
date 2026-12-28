@@ -13,7 +13,7 @@
             "unreal": "4.8.3",
             "reactnative": "4.9.0",
             "cordova": "4.9.0",
-            "construct": "4.8.3.0",
+            "construct": "4.9.0.0",
             "godot": "4.9.0"
         },
         "min": {
