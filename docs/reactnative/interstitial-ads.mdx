@@ -43,6 +43,10 @@ To ensure the ad displays instantly when needed, load the ad instance in advance
 
 Use the `addAdLoadedEventListener` event to be notified when the ad is ready for display.
 
+<Info>
+Starting with version 4.9.0, `addAdLoadedEventListener` is not called without an internet connection. `addAdFailedToLoadEventListener` is called with the `NO_CONNECTION` error code instead. If autoload is enabled, `addAdLoadedEventListener` is called after the connection is restored.
+</Info>
+
 ### Optional Placement name
 An optional placement name for the ad instance that helps categorize and track statistics across different ad placements. Maximum 100 characters allowed for the placement name.
 

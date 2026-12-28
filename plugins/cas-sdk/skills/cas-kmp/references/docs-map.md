@@ -61,7 +61,7 @@ What each one has on top of that list, or lacks, is where the platforms actually
 | Platform | Also has | Does not have |
 |---|---|---|
 | `flutter` | `native-ads.mdx`, `native-ads-templates.mdx`, `native-ads-android-setup.mdx`, `native-ads-ios-setup.mdx`, `purchase-info.mdx` | — |
-| `reactnative` | `native-ads.mdx`, `native-ads-templates.mdx`, `native-ad-manual.mdx` | `purchase-info.mdx` |
+| `reactnative` | `native-ads.mdx`, `native-ads-templates.mdx`, `native-ad-manual.mdx`, `purchase-info.mdx` | — |
 | `kmp` | `native-ads.mdx`, `native-ads-templates.mdx`, `native-ads-layout.mdx` | `purchase-info.mdx` |
 | `cordova` | `mrec-ads.mdx` | native ads, `purchase-info.mdx` |
 | `unreal` | `configuring-sdk.mdx`, `include-android.mdx`, `include-ios.mdx`, `mrec-ads.mdx`, `verify-integration.mdx`, `privacy-regulations.mdx`, `faq.mdx`, `google-plays-families-policy.mdx`, `building-unreal-engine-4-with-xcode-14.mdx` | native ads, `purchase-info.mdx`, `ad-errors.mdx` |

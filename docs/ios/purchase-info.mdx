@@ -79,7 +79,7 @@ Add the transaction's validation info so CAS.AI can verify the purchase server-s
 
 <CodeGroup synchronize="true">
 ```swift SK2 (Swift)
-purchaseInfo.addValidation(
+purchaseInfo.setValidation(
     transactionID: transaction.id,
     jwsRepresentation: result.jwsRepresentation
 )
@@ -89,14 +89,14 @@ purchaseInfo.addValidation(
 NSURL *receiptURL = [[NSBundle mainBundle] appStoreReceiptURL];
 NSData *receiptData = [NSData dataWithContentsOfURL:receiptURL];
 
-[purchaseInfo addValidationWithTransactionID:transaction.transactionIdentifier
-                                  receiptData:receiptData];
+[purchaseInfo setValidationWithTransactionID:transaction.transactionIdentifier
+                                 receiptData:receiptData];
 ```
 </CodeGroup>
 
-### 3. If the product is a subscription, also call `addSubscription`
+### 3. If the product is a subscription
 
-StoreKit doesn't hand you a ready-made "is this a subscription" flag on the transaction itself. That comes from your own product catalog (e.g. the `Product.ProductType` you fetched when listing products, or however you classify product IDs on your side). Check that first, then attach the subscription data:
+StoreKit doesn't hand you a ready-made "is this a subscription" flag on the transaction itself. That comes from your own product catalog (e.g. the `Product.ProductType` you fetched when listing products, or however you classify product IDs on your side). Check that first, then attach the subscription data. In StoreKit 2, `setSubsValidation` also includes the validation data from step 2, so you can call it instead of `setValidation`:
 
 <CodeGroup synchronize="true">
 ```swift SK2 (Swift)
@@ -104,9 +104,11 @@ StoreKit doesn't hand you a ready-made "is this a subscription" flag on the tran
 let isSubscription: Bool = MyStore.isSubscription(transaction.productID)
 
 if isSubscription {
-    purchaseInfo.addSubscription(
+    purchaseInfo.setSubsValidation(
+        transactionID: transaction.id,
         originalID: transaction.originalID,
         originalPurchaseDate: transaction.originalPurchaseDate,
+        jwsRepresentation: result.jwsRepresentation,
         jsonRepresentation: transaction.jsonRepresentation
     )
 }
@@ -117,14 +119,30 @@ if isSubscription {
 BOOL isSubscription = [MyStore isSubscriptionProductID:transaction.payment.productIdentifier];
 
 if (isSubscription) {
-    [purchaseInfo addSubscriptionFromStoreKit];
+    if (@available(iOS 16.0, *)) {
+        [purchaseInfo setSubsValidationFromStoreKit];
+    }
 }
 ```
 </CodeGroup>
 
 <Info>
-`addSubscriptionFromStoreKit` requires iOS 16.0+ and pulls the subscription data automatically from `Transaction.currentEntitlement`.
+`setSubsValidationFromStoreKit` requires iOS 16.0+ and pulls the subscription data automatically from `Transaction.currentEntitlement`.
 </Info>
+
+### Other providers
+
+The Apple App Store is used by default. For purchases processed by Xsolla, attach the order ID and the optional user ID instead of the StoreKit data. This also marks the purchase as coming from Xsolla.
+
+<CodeGroup synchronize="true">
+```swift Swift
+purchaseInfo.setXsollaValidation(orderID: orderID, userID: userID)
+```
+
+```objc Objective-C
+[purchaseInfo setXsollaValidationWithOrderID:orderID userID:userID];
+```
+</CodeGroup>
 
 ### 4. Report
 

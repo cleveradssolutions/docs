@@ -1,0 +1,153 @@
+---
+title: Purchase Info
+description: Report in-app purchases to CAS.AI to combine IAP revenue with ad revenue and track a user's total value.
+---
+
+Use `CASMobileAds.reportPurchase()` to report in-app purchases to CAS.AI. Along with the SDK's ad revenue tracking, this allows you to get a complete picture of a user's total value by combining ad revenue and IAP revenue in one place.
+
+The total reported revenue is calculated as:
+
+```
+revenue = quantity * price * currency_rate
+```
+
+<Info>
+Purchase reporting requires `react-native-cas` 4.9.0 or higher.
+</Info>
+
+## Reporting a purchase
+
+Call `CASMobileAds.reportPurchase()` once for each purchase, as soon as you've confirmed a completed transaction. CAS does not process payments, so take the values from the in-app purchase library your app uses.
+
+### 1. Create `PurchaseInfo`
+
+```ts
+import CASMobileAds, { type PurchaseInfo } from 'react-native-cas';
+
+const purchase: PurchaseInfo = {
+  productId: 'com.example.coins_100',
+  price: 4.99,
+  currency: 'USD',
+  quantity: 1,
+};
+```
+
+| Field | Description |
+| --- | --- |
+| `productId` | Product identifier from the IAP provider. |
+| `price` | Price of one purchased item in the selected currency, as a number. |
+| `currency` | ISO 4217 currency code, for example `USD` or `EUR`. |
+| `quantity` | Optional. Number of purchased items. Defaults to `1`. |
+| `isSubscription` | Optional. Set to `true` for a Google Play or App Store subscription. Defaults to `false`. |
+
+### 2. Recommended: attach validation data
+
+Add the data of the store that processed the purchase so CAS.AI can verify it server-side.
+
+<Tabs groupId="platform">
+<TabItem label="Android" value="android">
+```ts
+purchase.googlePurchaseData = originalJson;
+purchase.googleDataSignature = signature;
+```
+
+| Field | Google Play Billing value |
+| --- | --- |
+| `googlePurchaseData` | `Purchase.getOriginalJson()`, passed as the original string. |
+| `googleDataSignature` | `Purchase.getSignature()` |
+</TabItem>
+
+<TabItem label="iOS" value="ios">
+```ts
+// StoreKit 2
+purchase.appleTransactionId = transactionId;
+purchase.appleJwsRepresentation = jwsRepresentation;
+
+// StoreKit 1
+purchase.appleTransactionId = transactionId;
+purchase.appleReceiptData = receiptBase64;
+```
+
+| Field | StoreKit value |
+| --- | --- |
+| `appleTransactionId` | Transaction identifier. Required for both StoreKit versions. |
+| `appleJwsRepresentation` | StoreKit 2: `VerificationResult.jwsRepresentation` |
+| `appleReceiptData` | StoreKit 1: Base64 encoded App Store receipt. |
+</TabItem>
+</Tabs>
+
+<Info>
+Validation data is optional, but it is recommended when available.
+</Info>
+
+### 3. If the product is a subscription
+
+Set `isSubscription` to `true`. Determine this from your own product catalog.
+
+<Tabs groupId="platform">
+<TabItem label="Android" value="android">
+Also add the purchase token and the purchase time in milliseconds:
+
+```ts
+purchase.isSubscription = true;
+purchase.googlePurchaseToken = purchaseToken;
+purchase.googlePurchaseTime = purchaseTime;
+```
+
+Both values can be omitted: in that case, they are taken from `googlePurchaseData`.
+</TabItem>
+
+<TabItem label="iOS" value="ios">
+```ts
+purchase.isSubscription = true;
+```
+
+On iOS 16.0 or higher, the SDK reads the subscription data from the current StoreKit entitlement of the product, and the `apple...` fields are not used. The user must own the subscription at the time of the call.
+
+On earlier iOS versions, the purchase is reported with the validation data from step 2.
+</TabItem>
+</Tabs>
+
+### 4. Report
+
+```ts
+try {
+  CASMobileAds.reportPurchase(purchase);
+} catch (error) {
+  console.warn('Purchase was not reported:', error);
+}
+```
+
+The function throws an error if `productId` is empty, `price` is negative or not a number, `currency` is not a three-letter code, or `quantity` is not a positive integer.
+
+## Other providers
+
+For purchases processed by another provider, attach that provider's data instead of the Google Play or App Store data.
+
+```ts
+// Amazon Appstore (Android only): JSON string of the receipt
+purchase.amazonReceipt = receiptJson;
+// or the receipt ID and the user ID
+purchase.amazonReceiptId = receiptId;
+purchase.amazonUserId = userId;
+
+// Xsolla (Android and iOS): order ID and optional user ID
+purchase.xsollaOrderId = orderId;
+purchase.xsollaUserId = userId;
+```
+
+<Warning>
+Do not set `isSubscription` for Xsolla purchases. On iOS 16.0 or higher, such a purchase is processed as an App Store subscription.
+</Warning>
+
+<Note>
+For these providers, you are responsible for supplying the price, currency, and quantity values (e.g. from your own product catalog) to ensure revenue is reported accurately.
+</Note>
+
+## Automatic forwarding to Tenjin
+
+Purchases reported through `CASMobileAds.reportPurchase()` can also be forwarded automatically to Tenjin Analytics, so you don't need a separate integration to get IAP revenue into Tenjin.
+
+<Info>
+The feature must be enabled for your account. Contact your account manager to request it.
+</Info>

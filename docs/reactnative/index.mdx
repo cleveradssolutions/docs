@@ -182,7 +182,7 @@ Expo configuration automatically sets up the CAS Gradle Plugin and CAS Mediation
 
 
 ### iOS setup
-React Native automatically adds an Xcode Build Phase to run [the Ruby script for CAS project configuration](https://github.com/cleveradssolutions/CAS-iOS/tree/master/Script%20XCodeConfig).
+React Native automatically adds an Xcode Build Phase to run the CAS project configuration script. The script runs on Node.js and uses the `NODE_BINARY` path from the `ios/.xcode.env` file. Ruby is not required for this step.
 
 <Tabs groupId="setup">
   <TabItem label="React Native" value="react">
